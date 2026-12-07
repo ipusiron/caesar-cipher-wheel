@@ -15,7 +15,7 @@ const I18n = (() => {
     'mode.encrypt': '暗号化',
     'mode.decrypt': '復号',
     'toggle.lines': '対応する線を引く',
-    'toggle.exclude': '空白と記号は変えない',
+    'toggle.exclude': '英字以外を除く',
     'output.label': '結果',
     'output.empty': '上に文を入れると、ここに結果が出ます',
     'copy.title': 'クリップボードへコピー',
