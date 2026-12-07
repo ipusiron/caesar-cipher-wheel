@@ -74,13 +74,19 @@ body {
 }
 
 .page-header {
-  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   width: min(100%, 700px);
-  padding-right: 64px;
   margin-bottom: 30px;
 }
 
 h1 {
+  flex: 1 1 18rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--text-color);
   font-size: 2.5rem;
   text-shadow: 2px 2px 4px var(--panel-shadow);
@@ -270,7 +276,10 @@ textarea:focus {
 .disk-container {
   position: relative;
   width: 400px;
-  height: 400px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  /* Keep the rotating ring's transparent corners inside the disk viewport. */
+  overflow: clip;
   margin: 0 auto;
   background: var(--panel-bg);
   border-radius: 50%;
@@ -460,9 +469,10 @@ textarea:focus {
 }
 
 .theme-toggle {
-  position: absolute;
-  top: 0;
-  right: 0;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  margin-left: auto;
 }
 
 .theme-button {
@@ -535,7 +545,6 @@ textarea:focus {
 @media (max-width: 480px) {
   .disk-container {
     width: 320px;
-    height: 320px;
   }
 
   .inner-ring-bg {
@@ -565,7 +574,6 @@ textarea:focus {
 @media (max-width: 375px) {
   .disk-container {
     width: 300px;
-    height: 300px;
   }
 
   .inner-ring-bg {
@@ -582,6 +590,18 @@ textarea:focus {
   }
 }
 
+/* Leave room for the existing 280px ring geometry plus the body padding. */
+@media (max-width: 339px) {
+  .disk-container {
+    width: 280px;
+  }
+
+  .inner-ring-bg {
+    width: 168px;
+    height: 168px;
+  }
+}
+
 @media (max-width: 320px) {
   body {
     padding: 20px;
@@ -589,16 +609,6 @@ textarea:focus {
 
   .page-header {
     margin-bottom: 20px;
-  }
-
-  .disk-container {
-    width: 280px;
-    height: 280px;
-  }
-
-  .inner-ring-bg {
-    width: 168px;
-    height: 168px;
   }
 
   h1 {
